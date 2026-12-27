@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <meta name="description" content="A small place for ideas, stories, and conversation.">
+  <title>Commonplace — A place for ideas</title>
+  <style>
+    :root{--paper:#f5f4ee;--ink:#252a24;--muted:#777a70;--green:#435b48;--line:#e4e3da;--soft:#e9ebdf;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px var(--sans);-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}
+    .topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1100px)/2),6%);border-bottom:1px solid var(--line)}.wordmark{display:flex;align-items:center;gap:9px;font-weight:750;font-size:16px}.mark{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:white;font:600 17px var(--serif)}.actions{display:flex;align-items:center;gap:18px}.text-button,.inline-link{border:0;background:none;color:var(--ink);font-weight:650;padding:8px 0}.text-button:hover,.inline-link:hover{color:var(--green)}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border:0;border-radius:4px;background:var(--green);color:white;font-size:12px;font-weight:650}.button:hover{background:#304337}.dark{background:var(--ink)}.dark:hover{background:#41463f}.account{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:650}
+    .hero{position:relative;min-height:350px;overflow:hidden;padding:62px max(calc((100vw - 1100px)/2),6%) 55px;border-bottom:1px solid var(--line)}.eyebrow{margin:0;color:#777b70;font-size:9px;font-weight:750;letter-spacing:1.5px}.hero .eyebrow{color:var(--green)}h1{position:relative;z-index:1;margin:20px 0 12px;font:500 clamp(42px,5vw,58px)/1.08 var(--serif);letter-spacing:-1.6px}h1 em{color:var(--green)}.hero-copy{position:relative;z-index:1;max-width:430px}.hero-copy>p:not(.eyebrow){color:#6e7168;font-size:13px;line-height:1.8}.art{position:absolute;right:max(calc((100vw - 1100px)/2),8%);top:35px;width:290px;height:265px;overflow:hidden;border-radius:48% 48% 5px 5px;background:#e7e8d9}.sun{position:absolute;top:38px;right:58px;width:88px;height:88px;border-radius:50%;background:#dfb478}.hill{position:absolute;bottom:-80px;width:370px;height:220px;border-radius:50% 50% 0 0}.hill.back{left:-45px;transform:rotate(-12deg);background:#a9b29a}.hill.front{right:-85px;bottom:-118px;transform:rotate(11deg);background:#647d67}.art-note{position:absolute;z-index:1;left:34px;bottom:40px;color:white;font:italic 16px var(--serif);transform:rotate(-7deg)}.hero-foot{position:absolute;right:max(calc((100vw - 1100px)/2),6%);bottom:15px;left:max(calc((100vw - 1100px)/2),6%);display:flex;justify-content:space-between;color:#999a91;font-size:8px;font-weight:700;letter-spacing:1px}
+    .notice{max-width:1100px;margin:18px auto 0;padding:11px 14px;border:1px solid #e6dfc9;border-radius:4px;background:#fbf8eb;color:#756b4b;font-size:11px;line-height:1.6}.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:65px;max-width:1100px;min-height:390px;margin:0 auto;padding:48px 0 70px}.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.heading h2{margin:7px 0 0;font:500 28px var(--serif)}.search{display:flex;gap:7px;width:195px;padding:8px 10px;border:1px solid var(--line);border-radius:4px}.search input{width:100%;border:0;outline:0;background:transparent;font-size:11px}.story{padding:20px 2px;border-top:1px solid var(--line)}.story:last-child{border-bottom:1px solid var(--line)}.open-story{display:block;width:100%;padding:0;border:0;background:none;text-align:left}.meta{display:flex;align-items:center;gap:9px;margin-bottom:9px;color:var(--muted);font-size:10px}.pill{padding:5px 8px;border-radius:20px;background:var(--soft);color:var(--green);font-size:9px;font-weight:750}.story h3{margin:0 0 8px;font:500 21px/1.35 var(--serif)}.open-story:hover h3{color:var(--green)}.excerpt{display:-webkit-box;overflow:hidden;margin:0 0 14px;color:#73756d;font-size:12px;line-height:1.7;-webkit-box-orient:vertical;-webkit-line-clamp:2}.story-foot{display:flex;align-items:center;justify-content:space-between}.author{display:flex;align-items:center;gap:8px;color:#555950;font-size:10px;font-weight:650}.avatar{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e1e6d9;color:var(--green);font-size:10px;font-weight:700}.tools{display:flex;align-items:center;gap:11px;color:#85877f;font-size:10px}.tools button{border:0;background:none;color:var(--green);font-size:10px;font-weight:650}.empty{padding:30px 0;color:var(--muted);font-size:12px}.empty h3{margin:0 0 8px;color:var(--ink);font:500 22px var(--serif)}.side-card{position:relative;padding:22px;background:var(--soft)}.spark{position:absolute;top:16px;right:17px;color:#929e79;font-size:21px}.side-card h3{margin:12px 0 9px;font:500 20px/1.3 var(--serif)}.side-card>p:not(.eyebrow){color:#6f7469;font-size:11px;line-height:1.7}.topics{padding:27px 2px 10px}.topics h3{margin:8px 0 13px;font:500 18px var(--serif)}.topics button{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:#52564e;font-size:11px}.topics button span{color:#999;font-size:9px}.footnote{color:#999;font-size:8px;letter-spacing:.8px;line-height:1.7}.footer{min-height:68px;display:flex;align-items:center;justify-content:space-between;padding:12px max(calc((100vw - 1100px)/2),6%);border-top:1px solid var(--line);color:#898b82;font-size:10px}.footer .wordmark{color:var(--ink);font-size:14px}
+    dialog{position:fixed;width:min(450px,calc(100vw - 28px));max-height:90vh;overflow:auto;padding:30px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #1c261f33}dialog::backdrop{background:#1d251db0;backdrop-filter:blur(2px)}.close{position:absolute;top:8px;right:13px;border:0;background:none;color:#777;font-size:25px}.dialog-title{margin:9px 0 7px;font:500 29px var(--serif)}.intro{margin:0 0 19px;color:var(--muted);font-size:12px;line-height:1.6}.form{display:grid;gap:13px}.form label{display:grid;gap:7px;color:#555950;font-size:10px;font-weight:650}.form input,.form select,.form textarea{width:100%;min-height:40px;padding:10px 11px;border:1px solid #dfdfd5;border-radius:4px;outline:0;background:#fffefa;color:var(--ink);font-size:12px}.form textarea{min-height:135px;resize:vertical;line-height:1.65}.form input:focus,.form textarea:focus,.form select:focus{border-color:#83917e}.full{width:100%}.error{min-height:0;margin:-3px 0;color:#a94235;font-size:11px}.switch{margin:16px 0 0;color:var(--muted);text-align:center;font-size:11px}.switch button{padding:0;color:var(--green);font-size:11px}.wide{width:min(660px,calc(100vw - 28px));padding:36px}.detail-title{margin:10px 0 13px;font:500 33px/1.2 var(--serif)}.byline{display:flex;align-items:center;gap:8px;margin:14px 0 21px;color:#62665d;font-size:11px}.content{color:#53564e;font:14px/1.9 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}.divider{margin:22px 0;border:0;border-top:1px solid var(--line)}.comments-title{font:500 20px var(--serif)}.comment{display:flex;gap:10px;margin:13px 0}.comment-body{flex:1}.comment-head{display:flex;gap:8px;margin:3px 0 5px}.comment-head strong{font-size:11px}.comment-head span{color:#999;font-size:9px}.comment-body p{margin:0;color:#666;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.comment-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:18px}.comment-form input{min-width:0;padding:10px;border:1px solid #dfdfd5;border-radius:4px;background:#fffefa;font-size:11px}.toast{position:fixed;z-index:5;right:20px;bottom:20px;padding:11px 15px;transform:translateY(12px);opacity:0;border-radius:4px;background:var(--ink);color:white;font-size:12px;pointer-events:none;transition:.2s}.toast.show{transform:translateY(0);opacity:1}
+    @media(max-width:1200px){.layout{margin:0 6%}}@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr) 220px;gap:30px}.art{right:4%;width:250px;height:225px}.hero h1{font-size:48px}}
+    @media(max-width:620px){.topbar{height:62px;padding:0 16px}.actions{gap:10px}.actions>.button{padding:10px;font-size:10px}.hero{min-height:395px;padding:48px 20px 55px}.hero h1{font-size:clamp(39px,10vw,50px)}.art{right:-35px;bottom:35px;top:auto;width:180px;height:145px;opacity:.38}.sun{width:55px;height:55px;top:22px;right:38px}.hill{bottom:-125px}.hill.front{bottom:-150px}.art-note{display:none}.hero-foot{left:20px;right:20px;font-size:7px;letter-spacing:.5px}.notice{margin:15px 15px 0}.layout{display:flex;flex-direction:column;gap:27px;margin:0;padding:36px 19px 45px}.heading{align-items:flex-start;flex-direction:column}.search{width:100%}.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.side-card{padding:18px 14px}.side-card h3{font-size:18px}.topics{padding-top:4px}.footnote{grid-column:1/-1;margin:0}.footer{padding:14px 18px}.footer>span:nth-child(2){display:none}.wide{padding:34px 21px 24px}.detail-title{font-size:28px}}
+    @media(max-width:390px){.topbar{padding:0 12px}.actions{gap:7px}.account{gap:7px}.account span{max-width:65px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.side-grid{grid-template-columns:1fr}dialog{padding:27px 20px}.wide{padding:34px 18px 22px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Commonplace home"><span class="mark">c.</span> commonplace</a>
+    <div class="actions">
+      <button class="text-button" id="auth-button" type="button">Sign in</button>
+      <button class="button dark" id="write-button" type="button">Write a story ↗</button>
+      <div class="account hidden" id="account"><span id="account-name"></span><button class="text-button" id="signout" type="button">Sign out</button></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">A COMMUNITY OF CURIOUS MINDS</p><h1>A place for ideas<br>to <em>find their people.</em></h1><p>Thoughtful stories, fresh perspectives, and conversations worth having. Pull up a chair.</p><button class="button" id="hero-write" type="button">Share what’s on your mind ↗</button></div>
+      <div class="art" aria-hidden="true"><div class="sun"></div><div class="hill back"></div><div class="hill front"></div><span class="art-note">take your time</span></div>
+      <div class="hero-foot"><span>GOOD THINGS GROW WHEN SHARED</span><span>EST. FOR THE CURIOUS</span></div>
+    </section>
+    <p class="notice"><strong>Browser edition:</strong> accounts, stories, and comments are saved only in this browser. Visitors don’t share content. This is a demo, not secure server-side authentication.</p>
+    <section class="layout">
+      <div class="feed"><div class="heading"><div><p class="eyebrow">THE COMMUNITY JOURNAL</p><h2>Latest stories</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a story…" aria-label="Search stories"></label></div><div id="stories"></div></div>
+      <aside class="sidebar"><div class="side-grid"><div class="side-card"><span class="spark" aria-hidden="true">✳</span><p class="eyebrow">A LITTLE REMINDER</p><h3>Your next favorite<br>idea is out there.</h3><p>Join the conversation and make yourself at home.</p><button class="inline-link" id="join" type="button">Come on in →</button></div>
+        <div class="topics"><p class="eyebrow">ROOM FOR EVERY CURIOSITY</p><h3>Popular corners</h3><button data-topic="Culture" type="button">Culture <span>01</span></button><button data-topic="Creativity" type="button">Creativity <span>02</span></button><button data-topic="Life" type="button">Life &amp; living <span>03</span></button><button data-topic="Ideas" type="button">Ideas &amp; notes <span>04</span></button></div><p class="footnote">A SMALL CORNER OF THE INTERNET, MADE WITH CARE.</p></div></aside>
+    </section>
+  </main>
+  <footer class="footer"><a class="wordmark" href="#"><span class="mark">c.</span> commonplace</a><span>Good thoughts travel further together.</span><span>© <span id="year"></span> COMMONPLACE</span></footer>
+
+  <dialog id="auth-dialog">
+    <button class="close" type="button" aria-label="Close">×</button><p class="eyebrow" id="auth-eyebrow">YOUR PEOPLE ARE HERE</p><h2 class="dialog-title" id="auth-title">Welcome back.</h2><p class="intro" id="auth-intro">Sign in and pick up where you left off.</p>
+    <form class="form" id="auth-form"><label id="name-row" class="hidden">Your name<input name="name" autocomplete="name" maxlength="40"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200"></label><p class="error" id="auth-error" role="alert"></p><button class="button full" id="auth-submit" type="submit">Sign in →</button></form>
+    <p class="switch"><span id="switch-copy">New around here?</span> <button class="inline-link" id="auth-switch" type="button">Create an account</button></p>
+  </dialog>
+  <dialog id="compose-dialog">
+    <button class="close" type="button" aria-label="Close">×</button><p class="eyebrow">PUT IT OUT INTO THE WORLD</p><h2 class="dialog-title" id="compose-title">Write a story.</h2><p class="intro">A good idea gets even better when it’s shared.</p>
+    <form class="form" id="post-form"><label>Story title<input name="title" placeholder="Give your story a name" required maxlength="120"></label><label>Choose a corner<select name="category"><option>Culture</option><option>Creativity</option><option>Life</option><option>Ideas</option><option>General</option></select></label><label>Your story<textarea name="content" rows="7" placeholder="Start wherever feels right…" required maxlength="20000"></textarea></label><p class="error" id="post-error" role="alert"></p><button class="button full" id="post-submit" type="submit">Publish story ↗</button></form>
+  </dialog>
+  <dialog class="wide" id="detail-dialog"><button class="close" type="button" aria-label="Close">×</button><article id="detail"></article></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      'use strict';
+      const DATA_KEY = 'commonplace.pages.data.v1';
+      const SESSION_KEY = 'commonplace.pages.session.v1';
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const state = { data: { users: [], posts: [] }, user: null, mode: 'login', editingId: null, activeId: null };
+      let toastTimer;
+      let searchTimer;
+
+      const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      const newId = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+      function toast(message) {
+        const node = $('#toast');
+        node.textContent = message;
+        node.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
+      }
+      function save() {
+        try {
+          localStorage.setItem(DATA_KEY, JSON.stringify(state.data));
+          state.user ? localStorage.setItem(SESSION_KEY, state.user.id) : localStorage.removeItem(SESSION_KEY);
+        } catch {
+          toast('Browser storage is unavailable or full.');
+          throw new Error('Could not save your changes in this browser.');
+        }
+      }
+      function relativeDate(value) {
+        const date = new Date(value);
+        const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86400000));
+        if (days === 0) return 'Today';
+        if (days === 1) return 'Yesterday';
+        if (days < 7) return `${days} days ago`;
+        return new Intl.DateTimeFormat(undefined, {month:'short',day:'numeric'}).format(date);
+      }
+      function render() {
+        const query = $('#search').value.trim().toLowerCase();
+        const posts = [...state.data.posts].sort((a,b) => b.createdAt.localeCompare(a.createdAt))
+          .filter(post => `${post.title} ${post.content} ${post.category} ${post.authorName}`.toLowerCase().includes(query));
+        $('#year').textContent = new Date().getFullYear();
+        $('#account-name').textContent = state.user ? `Hi, ${state.user.name.split(' ')[0]}` : '';
+        $('#account').classList.toggle('hidden', !state.user);
+        $('#auth-button').classList.toggle('hidden', !!state.user);
+        $('#join').textContent = state.user ? 'Write your first story →' : 'Come on in →';
+        if (!posts.length) {
+          $('#stories').innerHTML = `<div class="empty"><h3>${query ? 'No stories found.' : 'No stories just yet.'}</h3><p>${query ? 'Try another search.' : 'Be the first to share an idea.'}</p>${query ? '' : '<button class="inline-link" data-write type="button">Write the first story →</button>'}</div>`;
+          return;
+        }
+        $('#stories').innerHTML = posts.map(post => {
+          const own = state.user && post.userId === state.user.id;
+          const excerpt = post.content.length > 190 ? `${post.content.slice(0,190).trim()}…` : post.content;
+          return `<article class="story"><button class="open-story" data-open="${escapeHtml(post.id)}" type="button"><span class="meta"><span class="pill">${escapeHtml(post.category)}</span><span>${relativeDate(post.createdAt)}</span></span><h3>${escapeHtml(post.title)}</h3><p class="excerpt">${escapeHtml(excerpt)}</p></button><div class="story-foot"><div class="author"><span class="avatar">${escapeHtml(post.authorName.trim().charAt(0).toUpperCase())}</span>${escapeHtml(post.authorName)}</div><div class="tools"><span>${post.comments.length} ${post.comments.length === 1 ? 'note' : 'notes'}</span>${own ? `<button data-edit="${escapeHtml(post.id)}" type="button">Edit</button><button data-delete="${escapeHtml(post.id)}" type="button">Delete</button>` : ''}</div></div></article>`;
+        }).join('');
+      }
+      function openAuth(mode = 'login') {
+        state.mode = mode;
+        const register = mode === 'register';
+        $('#name-row').classList.toggle('hidden', !register);
+        $('#auth-form').elements.name.required = register;
+        $('#auth-form').elements.password.autocomplete = register ? 'new-password' : 'current-password';
+        $('#auth-eyebrow').textContent = register ? 'A GOOD PLACE TO BEGIN' : 'YOUR PEOPLE ARE HERE';
+        $('#auth-title').textContent = register ? 'Make yourself at home.' : 'Welcome back.';
+        $('#auth-intro').textContent = register ? 'Create an account and join the conversation.' : 'Sign in and pick up where you left off.';
+        $('#auth-submit').textContent = register ? 'Create account →' : 'Sign in →';
+        $('#switch-copy').textContent = register ? 'Already one of us?' : 'New around here?';
+        $('#auth-switch').textContent = register ? 'Sign in' : 'Create an account';
+        $('#auth-error').textContent = '';
+        $('#auth-dialog').showModal();
+      }
+      async function passwordHash(password, saltHex) {
+        if (!crypto.subtle) throw new Error('Secure browser cryptography is unavailable. Use the HTTPS GitHub Pages link.');
+        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+        const salt = Uint8Array.from(saltHex.match(/.{2}/g), byte => parseInt(byte,16));
+        const bits = await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},key,256);
+        return hex(new Uint8Array(bits));
+      }
+      function openComposer(post = null) {
+        if (!state.user) { openAuth(); toast('Sign in to share a story.'); return; }
+        state.editingId = post ? post.id : null;
+        const form = $('#post-form');
+        form.reset();
+        $('#compose-title').textContent = post ? 'Edit your story.' : 'Write a story.';
+        $('#post-submit').textContent = post ? 'Save changes →' : 'Publish story ↗';
+        $('#post-error').textContent = '';
+        if (post) {
+          form.elements.title.value = post.title;
+          form.elements.category.value = post.category;
+          form.elements.content.value = post.content;
+        }
+        $('#compose-dialog').showModal();
+      }
+      function openPost(postId) {
+        const post = state.data.posts.find(item => item.id === postId);
+        if (!post) return;
+        state.activeId = postId;
+        const notes = post.comments.map(comment => `<div class="comment"><span class="avatar">${escapeHtml(comment.authorName.trim().charAt(0).toUpperCase())}</span><div class="comment-body"><div class="comment-head"><strong>${escapeHtml(comment.authorName)}</strong><span>${relativeDate(comment.createdAt)}</span></div><p>${escapeHtml(comment.content)}</p></div></div>`).join('');
+        $('#detail').innerHTML = `<p class="eyebrow">A COMMUNITY JOURNAL</p><div class="meta"><span class="pill">${escapeHtml(post.category)}</span><span>${relativeDate(post.createdAt)}</span></div><h2 class="detail-title">${escapeHtml(post.title)}</h2><div class="byline"><span class="avatar">${escapeHtml(post.authorName.trim().charAt(0).toUpperCase())}</span> A story by <strong>${escapeHtml(post.authorName)}</strong></div><div class="content">${escapeHtml(post.content)}</div><hr class="divider"><h3 class="comments-title">A few notes (${post.comments.length})</h3><div>${notes || '<p class="intro">Start the conversation with a thoughtful note.</p>'}</div>${state.user ? '<form class="comment-form" id="comment-form"><input name="content" placeholder="Leave a thoughtful note…" required maxlength="1000" aria-label="Write a comment"><button class="button" type="submit">Send →</button></form>' : '<p class="intro"><button class="inline-link" data-detail-signin type="button">Sign in</button> to leave a note.'}`;
+        $('#detail-dialog').showModal();
+      }
+
+      $('#auth-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = $('#auth-submit');
+        button.disabled = true;
+        $('#auth-error').textContent = '';
+        const email = form.elements.email.value.trim().toLowerCase();
+        const password = form.elements.password.value;
+        try {
+          if (state.mode === 'register') {
+            const name = form.elements.name.value.trim();
+            if (!name) throw new Error('Enter your name.');
+            if (state.data.users.some(user => user.email === email)) throw new Error('That email already has an account in this browser.');
+            const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+            state.user = {id:newId(),name,email,salt,passwordHash:await passwordHash(password,salt)};
+            state.data.users.push(state.user);
+          } else {
+            const user = state.data.users.find(item => item.email === email);
+            if (!user || await passwordHash(password,user.salt) !== user.passwordHash) throw new Error('Email or password is incorrect.');
+            state.user = user;
+          }
+          save();
+          $('#auth-dialog').close();
+          form.reset();
+          render();
+          toast(`Welcome back, ${state.user.name.split(' ')[0]}.`);
+        } catch (error) {
+          $('#auth-error').textContent = error.message || 'Could not sign in. Please try again.';
+        } finally { button.disabled = false; }
+      });
+      $('#post-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const values = Object.fromEntries(new FormData(form));
+        const existing = state.data.posts.find(post => post.id === state.editingId && post.userId === state.user.id);
+        if (existing) Object.assign(existing,{title:values.title.trim(),category:values.category,content:values.content.trim(),updatedAt:new Date().toISOString()});
+        else state.data.posts.push({id:newId(),userId:state.user.id,authorName:state.user.name,title:values.title.trim(),category:values.category,content:values.content.trim(),createdAt:new Date().toISOString(),comments:[]});
+        try {
+          save();
+          $('#compose-dialog').close();
+          render();
+          toast(existing ? 'Your story has been updated.' : 'Your story is out in the world.');
+        } catch (error) { $('#post-error').textContent = error.message; }
+      });
+      document.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (button.hasAttribute('data-open')) openPost(button.dataset.open);
+        if (button.hasAttribute('data-edit')) {
+          const post = state.data.posts.find(item => item.id === button.dataset.edit && state.user && item.userId === state.user.id);
+          if (post) openComposer(post);
+        }
+        if (button.hasAttribute('data-delete') && window.confirm('Delete this story and its notes? This cannot be undone.')) {
+          state.data.posts = state.data.posts.filter(post => post.id !== button.dataset.delete || post.userId !== state.user.id);
+          try { save(); render(); toast('Your story has been deleted.'); } catch { }
+        }
+        if (button.hasAttribute('data-write') || button.id === 'write-button' || button.id === 'hero-write') openComposer();
+        if (button.hasAttribute('data-topic')) { $('#search').value = button.dataset.topic; render(); $('.feed').scrollIntoView({behavior:'smooth'}); }
+        if (button.id === 'auth-button') openAuth();
+        if (button.id === 'join') state.user ? openComposer() : openAuth('register');
+        if (button.id === 'auth-switch') openAuth(state.mode === 'login' ? 'register' : 'login');
+        if (button.id === 'signout') { state.user = null; save(); render(); toast('You’ve been signed out.'); }
+        if (button.hasAttribute('data-detail-signin')) { $('#detail-dialog').close(); openAuth(); }
+      });
+      document.addEventListener('submit', event => {
+        if (event.target.id !== 'comment-form') return;
+        event.preventDefault();
+        const post = state.data.posts.find(item => item.id === state.activeId);
+        const content = new FormData(event.target).get('content').trim();
+        if (!post || !state.user || !content) return;
+        post.comments.push({id:newId(),userId:state.user.id,authorName:state.user.name,content,createdAt:new Date().toISOString()});
+        try { save(); render(); openPost(post.id); toast('Your note has been added.'); } catch { }
+      });
+      $('#search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(render,150); });
+      document.querySelectorAll('.close').forEach(button => button.addEventListener('click',() => button.closest('dialog').close()));
+      document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click',event => {if(event.target===dialog)dialog.close()}));
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (!Array.isArray(saved.users) || !Array.isArray(saved.posts)) throw new Error('Saved browser data has an unexpected format.');
+          state.data = saved;
+        }
+        const userId = localStorage.getItem(SESSION_KEY);
+        state.user = state.data.users.find(user => user.id === userId) || null;
+        render();
+      } catch (error) {
+        $('#stories').innerHTML = `<div class="empty"><h3>Browser storage is unavailable.</h3><p>${escapeHtml(error.message)} Open this site in a regular browser window and try again.</p></div>`;
+        $('#write-button').disabled = true;
+        $('#hero-write').disabled = true;
+      }
+    })();
+  </script>
+</body>
+</html>
